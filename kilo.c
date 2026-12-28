@@ -168,7 +168,8 @@ char *C_HL_keywords[] = {
 	"auto","break","case","continue","default","do","else","enum",
 	"extern","for","goto","if","register","return","sizeof","static",
 	"struct","switch","typedef","union","volatile","while","NULL", 
-	"#define|", "#include|", "#endif|", "#ifdef|" 
+
+
 
 	/* C++ Keywords */
 	"alignas","alignof","and","and_eq","asm","bitand","bitor","class",
@@ -182,6 +183,10 @@ char *C_HL_keywords[] = {
 	/* C types */
         "int|","long|","double|","float|","char|","unsigned|","signed|",
         "void|","short|","auto|","const|","bool|",NULL
+
+
+	/* C/C++ Headers */
+	"#define|", "#include|", "#endif|", "#ifdef|"
 };
 
 /* Here we define an array of syntax highlights by extensions, keywords,
