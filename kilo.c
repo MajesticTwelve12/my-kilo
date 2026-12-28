@@ -182,11 +182,11 @@ char *C_HL_keywords[] = {
 
 	/* C types */
         "int|","long|","double|","float|","char|","unsigned|","signed|",
-        "void|","short|","auto|","const|","bool|",NULL
+        "void|","short|","auto|","const|","bool|",NULL,
 
 
 	/* C/C++ Headers */
-	"#define|", "#include|", "#endif|", "#ifdef|"
+        "#define|", "#include|", "#endif|", "#ifdef|"
 };
 
 /* Here we define an array of syntax highlights by extensions, keywords,
