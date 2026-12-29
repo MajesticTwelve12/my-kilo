@@ -68,6 +68,9 @@
 #define HL_HIGHLIGHT_STRINGS (1<<0)
 #define HL_HIGHLIGHT_NUMBERS (1<<1)
 
+
+#define LINENO_WIDTH 5
+
 struct editorSyntax {
     char **filematch;
     char **keywords;
@@ -182,11 +185,11 @@ char *C_HL_keywords[] = {
 
 	/* C types */
         "int|","long|","double|","float|","char|","unsigned|","signed|",
-        "void|","short|","auto|","const|","bool|",NULL,
+        "void|","short|","auto|","const|","bool|",
 
 
 	/* C/C++ Headers */
-        "#define|", "#include|", "#endif|", "#ifdef|"
+       "#define", "#include", "#endif", "#ifdef", NULL
 };
 
 /* Here we define an array of syntax highlights by extensions, keywords,
@@ -893,6 +896,7 @@ void editorRefreshScreen(void) {
 
     abAppend(&ab,"\x1b[?25l",6); /* Hide cursor. */
     abAppend(&ab,"\x1b[H",3); /* Go home. */
+
     for (y = 0; y < E.screenrows; y++) {
         int filerow = E.rowoff+y;
 
@@ -910,11 +914,16 @@ void editorRefreshScreen(void) {
                 abAppend(&ab,welcome,welcomelen);
             } else {
                 abAppend(&ab,"~\x1b[0K\r\n",7);
+
             }
             continue;
         }
 
         r = &E.row[filerow];
+
+        char num[32];
+        int n = snprintf(num, sizeof(num), "\x1b[90m%d \x1b[39m", filerow + 1);
+        abAppend(&ab, num, n); /* for line rows */
 
         int len = r->rsize - E.coloff;
         int current_color = -1;
@@ -996,7 +1005,8 @@ void editorRefreshScreen(void) {
             cx++;
         }
     }
-    snprintf(buf,sizeof(buf),"\x1b[%d;%dH",E.cy+1,cx);
+    //snprintf(buf,sizeof(buf),"\x1b[%d;%dH",E.cy+1,cx);
+    snprintf(buf,sizeof(buf),"\x1b[%d;%dH",E.cy+1,cx+LINENO_WIDTH);
     abAppend(&ab,buf,strlen(buf));
     abAppend(&ab,"\x1b[?25h",6); /* Show cursor. */
     write(STDOUT_FILENO,ab.b,ab.len);
@@ -1271,6 +1281,7 @@ void updateWindowSize(void) {
         exit(1);
     }
     E.screenrows -= 2; /* Get room for status bar. */
+    E.screencols -= LINENO_WIDTH; // Get room for line numbers 
 }
 
 void handleSigWinCh(int unused __attribute__((unused))) {

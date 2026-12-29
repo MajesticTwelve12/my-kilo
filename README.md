@@ -24,3 +24,10 @@ style CLI.
 
 Kilo was written by Salvatore Sanfilippo aka antirez and is released
 under the BSD 2 clause license.
+
+The following changes I (Majestic Twelve) have made are
+
+- Colour syntaxing the '#' statements for C/C++
+- Line numbering.
+
+Further additions maybe added for some features that some may find useful
